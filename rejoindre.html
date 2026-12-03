@@ -1493,6 +1493,11 @@ background-position: center 65%;
 
   /* Smooth scroll offset */
   [id] { scroll-margin-top: 70px; }
+
+  /* Menu : 8 entrées, passage au menu burger plus tôt */
+  .nav-links a { white-space: nowrap; }
+  @media (max-width: 1280px) { .nav-links { gap: 1.2rem; } .nav-links a { font-size: 0.8rem; letter-spacing: 0.06em; } }
+  @media (max-width: 1100px) { .nav-links { display: none; } .nav-burger { display: flex; } }
 </style>
 <body>
 
@@ -1511,6 +1516,8 @@ background-position: center 65%;
     <li><a href="index.html#tarifs">Tarifs</a></li>
     <li><a href="galerie.html">Galerie</a></li>
     <li><a href="palmares.html">Palmarès</a></li>
+    <li><a href="boutique.html">Boutique</a></li>
+    <li><a href="clubs.html">Clubs</a></li>
     <li><a href="rejoindre.html" class="nav-cta">Nous rejoindre</a></li>
   </ul>
 
@@ -1526,6 +1533,8 @@ background-position: center 65%;
   <a href="index.html#tarifs" onclick="closeMobileMenu()">Tarifs</a>
   <a href="galerie.html" onclick="closeMobileMenu()">Galerie</a>
   <a href="palmares.html" onclick="closeMobileMenu()">Palmarès</a>
+  <a href="boutique.html" onclick="closeMobileMenu()">Boutique</a>
+  <a href="clubs.html" onclick="closeMobileMenu()">Clubs</a>
   <a href="rejoindre.html" onclick="closeMobileMenu()" style="color:var(--rouge)">Nous rejoindre →</a>
 </div>
 
@@ -1649,6 +1658,8 @@ background-position: center 65%;
           <li><a href="index.html#sport">Le sport</a></li>
           <li><a href="index.html#entrainements">Entraînements</a></li>
           <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="clubs.html">Carte des clubs</a></li>
           <li><a href="rejoindre.html">Nous rejoindre</a></li>
         </ul>
       </div>
