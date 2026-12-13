@@ -1522,10 +1522,17 @@ background-size: min(38vw, 300px) auto;
   /* Smooth scroll offset */
   [id] { scroll-margin-top: 70px; }
 
-  /* Menu : 8 entrées, passage au menu burger plus tôt */
+  /* Menu : 9 entrées, passage au menu burger plus tôt */
   .nav-links a { white-space: nowrap; }
   @media (max-width: 1280px) { .nav-links { gap: 1.2rem; } .nav-links a { font-size: 0.8rem; letter-spacing: 0.06em; } }
-  @media (max-width: 1100px) { .nav-links { display: none; } .nav-burger { display: flex; } }
+  @media (max-width: 1200px) { .nav-links { display: none; } .nav-burger { display: flex; } }
+  /* Bandeau du haut identique sur Galerie, Clubs et Exercices */
+  .pb-uni { box-sizing: border-box; height: 340px; min-height: 0 !important; padding: 132px 2rem 20px !important; display: flex; align-items: flex-start; justify-content: center; text-align: center; }
+  .pb-uni > .section-inner { width: 100%; }
+  .pb-uni .section-title { margin-bottom: 0.8rem; }
+  .pb-uni .section-desc { max-width: 600px; margin: 0 auto !important; }
+  .pb-uni .pb-logo, .pb-uni .hero-bg-logo { position: absolute; inset: 0; background-repeat: no-repeat; background-position: center 62% !important; background-size: 300px auto !important; opacity: 0.10; pointer-events: none; }
+  @media (max-width: 600px) { .pb-uni { height: 300px; padding: 112px 1.2rem 16px !important; } .pb-uni .pb-logo, .pb-uni .hero-bg-logo { background-size: 190px auto !important; } }
 </style>
 <body>
 
@@ -1546,6 +1553,7 @@ background-size: min(38vw, 300px) auto;
     <li><a href="palmares.html">Palmarès</a></li>
     <li><a href="boutique.html">Boutique</a></li>
     <li><a href="clubs.html">Clubs français</a></li>
+    <li><a href="exercices.html">Exercices</a></li>
     <li><a href="rejoindre.html" class="nav-cta">Nous rejoindre</a></li>
   </ul>
 
@@ -1563,11 +1571,12 @@ background-size: min(38vw, 300px) auto;
   <a href="palmares.html" onclick="closeMobileMenu()">Palmarès</a>
   <a href="boutique.html" onclick="closeMobileMenu()">Boutique</a>
   <a href="clubs.html" onclick="closeMobileMenu()">Clubs français</a>
+  <a href="exercices.html" onclick="closeMobileMenu()">Exercices</a>
   <a href="rejoindre.html" onclick="closeMobileMenu()" style="color:var(--rouge)">Nous rejoindre →</a>
 </div>
 
 <!-- BANNIERE DE PAGE -->
-<section id="contenu-principal" class="hero" aria-labelledby="page-title" style="min-height:auto;padding-top:140px;padding-bottom:40px;">
+<section id="contenu-principal" class="hero pb-uni" aria-labelledby="page-title" style="margin-top:6px;">
   <div class="hero-bg"></div>
   <div class="hero-bg-logo" aria-hidden="true"></div>
   <div class="section-inner" style="position:relative;z-index:1;text-align:center;">
@@ -1757,6 +1766,7 @@ background-size: min(38vw, 300px) auto;
           <li><a href="galerie.html">Galerie</a></li>
           <li><a href="boutique.html">Boutique</a></li>
           <li><a href="clubs.html">Clubs français</a></li>
+          <li><a href="exercices.html">Exercices</a></li>
           <li><a href="rejoindre.html">Nous rejoindre</a></li>
         </ul>
       </div>
