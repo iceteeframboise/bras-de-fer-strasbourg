@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Exercices pour entraîner les techniques du bras de fer sportif : top roll, hook, press, pronation, supination, rising, cupping. Vidéos et muscles sollicités.">
 <meta property="og:title" content="Exercices de bras de fer sportif">
-<meta property="og:description" content="Des exercices pour progresser en bras de fer, technique par technique, avec les muscles qui travaillent.">
+<meta property="og:description" content="Des exercices pour progresser en bras de fer, avec les muscles qui travaillent.">
 <meta property="og:type" content="website">
 <title>Exercices de bras de fer — Bras de Fer Sportif Strasbourg</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -222,7 +222,7 @@
   footer {
     background: var(--texte-principal);
     border-top: 2px solid var(--rouge);
-    padding: 3rem 2rem 1.5rem;
+    padding: 3.2rem 2rem 1.5rem;
   }
 
   .footer-inner {
@@ -233,37 +233,22 @@
   .footer-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
-    margin-bottom: 2rem;
+    gap: 2.2rem;
+    margin-bottom: 2.5rem;
   }
 
-  .footer-brand {}
-
   .footer-logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 1rem;
     text-decoration: none;
   }
 
-  .footer-logo-emblem {
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, var(--rouge) 50%, var(--rouge-fonce) 50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 17px;
-    color: white;
-    border-radius: 3px;
-  }
-
   .footer-logo-name {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--blanc);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -272,15 +257,16 @@
 
   .footer-logo-name span {
     display: block;
-    color: #777;
-    font-size: 0.7rem;
+    color: #b0b0b0;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
   }
 
   .footer-tagline {
-    font-size: 0.85rem;
-    color: #666;
+    font-size: 0.9rem;
+    color: #c4c4c4;
     line-height: 1.6;
+    max-width: 34ch;
     margin-bottom: 1.2rem;
   }
 
@@ -290,17 +276,17 @@
   }
 
   .social-link {
-    width: 36px;
-    height: 36px;
-    background: var(--gris-moyen);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 3px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #999;
+    color: #d6d6d6;
     text-decoration: none;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
 
   .social-link:hover {
@@ -310,81 +296,113 @@
   }
 
   .social-link svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
   }
 
   .footer-col h4 {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--rouge);
-    margin-bottom: 1rem;
+    color: #ff6a80;
+    margin-bottom: 0.9rem;
   }
 
   .footer-col ul {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.25rem;
   }
 
   .footer-col ul li a {
-    color: #777;
+    display: inline-block;
+    padding: 0.2rem 0;
+    color: #c4c4c4;
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     transition: color 0.2s;
   }
-
-  .footer-col ul li a:hover { color: var(--blanc); }
 
   .footer-col .contact-item {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
-    font-size: 0.85rem;
-    color: #777;
-    margin-bottom: 0.6rem;
+    gap: 9px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #c4c4c4;
+    margin-bottom: 0.7rem;
   }
 
-  .footer-col .contact-item svg {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--rouge);
-  }
-
-  .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding-top: 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .footer-bottom p {
-    font-size: 0.75rem;
-    color: #555;
-  }
-
-  .footer-legal {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .footer-legal a {
-    font-size: 0.75rem;
-    color: #555;
+  .footer-col .contact-item a {
+    color: inherit;
     text-decoration: none;
     transition: color 0.2s;
   }
 
-  .footer-legal a:hover { color: #999; }
+  .footer-col .contact-item strong { color: var(--blanc); }
+  .footer-col .contact-mail { font-size: 0.85rem; }
+
+  .footer-col .contact-item svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #ff6a80;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.5rem;
+  }
+
+  .footer-bottom p,
+  .footer-legal a {
+    font-size: 0.82rem;
+    color: #b0b0b0;
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+  }
+
+  .footer-legal a {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover,
+  .footer-col .contact-item a:hover,
+  .footer-legal a:hover {
+    color: var(--blanc);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 639px) {
+    .footer-nav ul { display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; grid-auto-columns: 1fr; }
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid { grid-template-columns: 1fr 1fr 1.2fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-tagline { max-width: none; }
+  }
+
+  @media (min-width: 901px) {
+    .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 3rem; }
+    .footer-brand { grid-column: auto; }
+    .footer-tagline { max-width: 34ch; }
+  }
 
   /* ===== Mentions légales & confidentialité (modales simples) ===== */
   .modal-overlay {
@@ -477,8 +495,6 @@
 
     .join-grid { grid-template-columns: 1fr; }
 
-    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .footer-brand { grid-column: span 2; }
 
     .gallery-grid { grid-template-columns: 1fr; }
     .gallery-item:first-child { grid-column: span 2; }
@@ -494,8 +510,6 @@
     .hero-actions { flex-direction: column; }
     .btn-primary, .btn-outline { text-align: center; }
 
-    .footer-grid { grid-template-columns: 1fr; }
-    .footer-brand { grid-column: span 1; }
 
     .gallery-grid { grid-template-columns: 1fr; }
     .gallery-item:first-child { grid-column: span 1; aspect-ratio: 4/3; }
@@ -885,39 +899,111 @@
           </a>
         </div>
       </div>
-      <div class="footer-col">
+
+      <div class="footer-col footer-nav">
         <h4>Navigation</h4>
         <ul>
           <li><a href="index.html#sport">Le sport</a></li>
           <li><a href="index.html#entrainements">Entraînements</a></li>
+          <li><a href="index.html#tarifs">Tarifs</a></li>
           <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="palmares.html">Palmarès</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="clubs.html">Clubs français</a></li>
+          <li><a href="exercices.html">Exercices</a></li>
           <li><a href="rejoindre.html">Nous rejoindre</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
         <h4>Affiliations</h4>
         <ul>
           <li><a href="https://www.ffforce.fr" target="_blank" rel="noopener">FFFORCE</a></li>
           <li><a href="https://ods67.com" target="_blank" rel="noopener">Office des Sports 67</a></li>
-          <li><a href="https://bloc-en-stock.fr/" target="_blank" rel="noopener">Bloc en Stock</a></li>
+          <li><a href="https://arkose.com/strasbourg-meinau" target="_blank" rel="noopener">Arkose Strasbourg Meinau</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
         <h4>Contact</h4>
-        <div class="contact-item" style="align-items:flex-start;">
-          <span style="color:#999;font-size:0.85rem;line-height:1.5;"><strong style="color:#ccc;">Thomas Wendenbaum</strong><br><em>Président du club</em></span>
+        <div class="contact-item">
+          <span><strong>Thomas Wendenbaum</strong><br><em>Président du club</em></span>
         </div>
-        <div class="contact-item"><a href="tel:0689780792" style="color:#777;text-decoration:none;">06 89 78 07 92</a></div>
-        <div class="contact-item"><a href="mailto:brasdefersportifstrasbourg@gmail.com" style="color:#777;text-decoration:none;word-break:break-all;font-size:0.8rem;">brasdefersportifstrasbourg<br>@gmail.com</a></div>
-        <div class="contact-item"><span>1A rue La Fayette<br>67100 Strasbourg</span></div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:0689780792">06 89 78 07 92</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:brasdefersportifstrasbourg@gmail.com" class="contact-mail">brasdefersportifstrasbourg<br>@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>1A rue La Fayette<br>67100 Strasbourg</span>
+        </div>
       </div>
     </div>
+
     <div class="footer-bottom">
       <p>© 2025–<span class="annee">2026</span> Bras de Fer Sportif Strasbourg. Tous droits réservés.</p>
-      <div class="footer-legal"><a href="index.html">Retour à l'accueil</a></div>
+      <div class="footer-legal">
+        <a href="#" onclick="openModal('mentions'); return false;">Mentions légales</a>
+        <a href="#" onclick="openModal('confidentialite'); return false;">Politique de confidentialité</a>
+      </div>
     </div>
   </div>
 </footer>
+
+<!-- MODAL MENTIONS LÉGALES -->
+<div class="modal-overlay" id="modal-mentions" role="dialog" aria-modal="true" aria-labelledby="mentions-title">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('mentions')" aria-label="Fermer">✕</button>
+    <h2 id="mentions-title">Mentions Légales</h2>
+    <h3>Éditeur du site</h3>
+    <p>Bras de Fer Sportif Strasbourg<br>
+    Association loi 1901<br>
+    Siège social : 19 Rue des Couples, Office des Sports de Strasbourg, 67000 Strasbourg<br>
+    Email : brasdefersportifstrasbourg@gmail.com<br>
+    Téléphone : 06 89 78 07 92<br>
+    Responsable de la publication : Thomas Wendenbaum</p>
+    <h3>Hébergement</h3>
+    <p>Ce site est hébergé par GitHub, Inc. (service GitHub Pages)<br>
+    88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>
+    Site web : <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+    <h3>Propriété intellectuelle</h3>
+    <p>L'ensemble du contenu de ce site (textes, images, logos) est protégé par le droit d'auteur et appartient à Bras de Fer Sportif Strasbourg ou à ses auteurs respectifs. Toute reproduction est interdite sans autorisation préalable.</p>
+    <h3>Responsabilité</h3>
+    <p>L'association s'efforce de maintenir les informations de ce site à jour mais ne peut garantir leur exactitude permanente. L'association décline toute responsabilité pour les dommages résultant de l'utilisation du site.</p>
+  </div>
+</div>
+
+<!-- MODAL CONFIDENTIALITÉ -->
+<div class="modal-overlay" id="modal-confidentialite" role="dialog" aria-modal="true" aria-labelledby="confidentialite-title">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('confidentialite')" aria-label="Fermer">✕</button>
+    <h2 id="confidentialite-title">Politique de Confidentialité</h2>
+    <h3>Collecte des données</h3>
+    <p>Bras de Fer Sportif Strasbourg collecte uniquement les données personnelles que tu nous transmets volontairement via le formulaire de contact ou une commande à la boutique (nom, email, téléphone, message).</p>
+    <h3>Utilisation des données</h3>
+    <p>Les données collectées sont utilisées exclusivement pour répondre à tes demandes, préparer tes commandes et gérer les inscriptions au club. Elles ne sont jamais cédées à des tiers.</p>
+    <h3>Conservation des données</h3>
+    <p>Les données sont conservées le temps nécessaire au traitement de ta demande, puis supprimées. Les données des membres licenciés sont conservées selon les obligations légales en vigueur.</p>
+    <h3>Services extérieurs</h3>
+    <p>Certains éléments du site viennent d'autres services. Quand ils s'affichent, ton navigateur se connecte à eux et leur transmet ton adresse IP :</p>
+    <ul style="margin:0 0 0.8rem 1.2rem;">
+      <li>GitHub Pages, qui héberge le site et enregistre les adresses IP pour des raisons de sécurité.</li>
+      <li>Google Fonts, pour les polices de caractères de toutes les pages.</li>
+      <li>OpenStreetMap, pour le fond de carte de la page Clubs français.</li>
+      <li>YouTube, pour les vidéos de la page Exercices : l'image s'affiche avec la page, la vidéo se charge seulement si tu la lances.</li>
+      <li>jsDelivr, pour le bras en 3D de la page Exercices.</li>
+      <li>Instagram, pour la vidéo de la page Open 2026, seulement si tu la lances.</li>
+    </ul>
+    <h3>Tes droits (RGPD)</h3>
+    <p>Conformément au RGPD, tu disposes d'un droit d'accès, de rectification, de suppression et de portabilité de tes données. Pour exercer ces droits, contacte-nous à : brasdefersportifstrasbourg@gmail.com</p>
+    <h3>Cookies</h3>
+    <p>Ce site n'utilise pas de cookies de traçage ou publicitaires. Les seuls cookies éventuellement utilisés sont techniques et nécessaires au bon fonctionnement du site. Si tu lances une vidéo, YouTube ou Instagram peuvent déposer leurs propres cookies.</p>
+  </div>
+</div>
 
 <script>
   function toggleMobileMenu() {
@@ -932,6 +1018,22 @@
     document.getElementById('burger-btn').setAttribute('aria-expanded', false);
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
+
+  /* Mentions légales et confidentialité */
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => {
+    if (e.target === o) closeModal(o.id.slice(6));
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(o => closeModal(o.id.slice(6)));
+  });
   document.querySelectorAll('.annee').forEach(el => el.textContent = new Date().getFullYear());
 
   const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
@@ -1081,7 +1183,7 @@
     { id: 'cup-press', group: 'var', parent: 'press', name: 'Cup press', short: 'Le press avec un léger cup',
       desc: 'Le même mouvement que le press, mais tu pars le poignet droit et tu fais un léger cup en lançant le mouvement. Ton coude reste ancré, ton épaule passe derrière ta main et tu bascules vers l\'avant pour pousser son bras jusqu\'au coussin. Le cup garde ta main au-dessus de la sienne pendant la poussée.' },
     { id: 'flop-press', group: 'var', parent: 'press', name: 'Flop press', short: 'Le press poignet perdu',
-      desc: 'Un press où tu laisses ton poignet s\'ouvrir vers l\'arrière dès le début, doigts serrés. Coude ancré et tension en pronation, ton épaule passe vite derrière ta main. Ton coude pousse vers l\'avant et tu presses vers le bas avec l\'épaule, le pectoral et le triceps, sans ramener le bras vers toi. Elle charge beaucoup le coude : garde-la pour quand tu as de l\'expérience.' }
+      desc: 'Un press où tu laisses ton poignet s\'ouvrir vers l\'arrière dès le début, doigts serrés. Coude ancré et tension en pronation, ton épaule passe vite derrière ta main. Ton coude pousse vers l\'avant et tu presses vers le bas avec l\'épaule, le pectoral et le triceps, sans ramener le bras vers toi. Il charge beaucoup le coude : garde-le pour quand tu as de l\'expérience.' }
   ];
   FICHES.forEach(f => { if (f.parent) { const p = FICHES.find(x => x.id === f.parent); f.kind = p.kind; f.muscles = p.muscles; f.moves = p.moves; f.hand = p.hand; f.arm = p.arm; f.chips = [p.id]; f.ex = f.ex || p.ex; } });
 
@@ -1161,7 +1263,7 @@
       });
       cards.appendChild(c);
     });
-    document.getElementById('list-count').textContent = f.ex.length + ' exercices';
+    document.getElementById('list-count').textContent = f.ex.length + (f.ex.length > 1 ? ' exercices' : ' exercice');
     if (location.hash.slice(1) !== f.id) history.replaceState(null, '', '#' + f.id);
   }
 
