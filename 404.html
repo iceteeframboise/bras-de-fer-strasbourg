@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page introuvable — Bras de Fer Sportif Strasbourg</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rouge: #C8102E;
+    --rouge-fonce: #8B0B1F;
+    --rouge-clair: #F4D0D7;
+    --rouge-pale: #FEF2F4;
+    --noir: #1A1A1A;
+    --gris-fonce: #F0F0F0;
+    --gris-moyen: #F7F7F7;
+    --gris-clair: #EFEFEF;
+    --blanc: #FFFFFF;
+    --or: #C8102E;
+    --or-clair: #F4D0D7;
+    --bleu: #C8102E;
+    --bleu-clair: #A50D26;
+    --bleu-nuit: #F5F5F5;
+    --bleu-accent: #C8102E;
+    --bleu-pale: #F4D0D7;
+    /* Textes */
+    --texte-principal: #1A1A1A;
+    --texte-secondaire: #555555;
+    --texte-leger: #888888;
+    --bordure: rgba(200,16,46,0.15);
+    --bordure-forte: rgba(200,16,46,0.35);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--blanc);
+    color: var(--texte-principal);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--rouge);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 16px rgba(200,16,46,0.08);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--texte-principal);
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    color: var(--rouge);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--texte-secondaire);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rouge); }
+
+  .nav-cta {
+    background: var(--rouge);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--rouge-fonce) !important; color: white !important; }
+
+  .nav-burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+  .nav-burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--texte-principal);
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: var(--blanc);
+    border-bottom: 2px solid var(--rouge);
+    padding: 1.5rem 2rem;
+    z-index: 999;
+    flex-direction: column;
+    gap: 1.2rem;
+    box-shadow: 0 8px 24px rgba(200,16,46,0.1);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--texte-principal);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--texte-principal);
+    border-top: 2px solid var(--rouge);
+    padding: 3.2rem 2rem 1.5rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    text-decoration: none;
+  }
+
+  .footer-logo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--blanc);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  .footer-logo-name span {
+    display: block;
+    color: #b0b0b0;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-tagline {
+    font-size: 0.9rem;
+    color: #c4c4c4;
+    line-height: 1.6;
+    max-width: 34ch;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 10px;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d6d6d6;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .social-link:hover {
+    background: var(--rouge);
+    color: white;
+    border-color: var(--rouge);
+  }
+
+  .social-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ff6a80;
+    margin-bottom: 0.9rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer-col ul li a {
+    display: inline-block;
+    padding: 0.2rem 0;
+    color: #c4c4c4;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #c4c4c4;
+    margin-bottom: 0.7rem;
+  }
+
+  .footer-col .contact-item a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col .contact-item strong { color: var(--blanc); }
+  .footer-col .contact-mail { font-size: 0.85rem; }
+
+  .footer-col .contact-item svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #ff6a80;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.5rem;
+  }
+
+  .footer-bottom p,
+  .footer-legal a {
+    font-size: 0.82rem;
+    color: #b0b0b0;
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+  }
+
+  .footer-legal a {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover,
+  .footer-col .contact-item a:hover,
+  .footer-legal a:hover {
+    color: var(--blanc);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 639px) {
+    .footer-nav ul { display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; grid-auto-columns: 1fr; }
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid { grid-template-columns: 1fr 1fr 1.2fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-tagline { max-width: none; }
+  }
+
+  @media (min-width: 901px) {
+    .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 3rem; }
+    .footer-brand { grid-column: auto; }
+    .footer-tagline { max-width: 34ch; }
+  }
+
+  /* ===== Mentions légales & confidentialité (modales simples) ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--blanc);
+    border: 1px solid var(--bordure-forte);
+    border-top: 3px solid var(--rouge);
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 700px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-box h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--texte-principal);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .modal-box p, .modal-box li {
+    font-size: 0.9rem;
+    color: var(--texte-secondaire);
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+  }
+
+  .modal-box h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texte-principal);
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--texte-leger);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--texte-principal); }
+
+
+  /* ===== ALSACE DECORATIVE STRIP ===== */
+  .alsace-strip {
+    height: 6px;
+    background: linear-gradient(to right, var(--rouge) 50%, #FFFFFF 50%);
+    width: 100%;
+    border-bottom: 1px solid var(--rouge-clair);
+  }
+
+  @media (max-width: 600px) { nav { padding: 0 1.2rem; } }
+  .club-logo { background-image: url('data:image/webp;base64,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'); }
+
+  /* Menu : 9 entrées, passage au menu burger plus tôt */
+  .nav-links a { white-space: nowrap; }
+  @media (max-width: 1280px) { .nav-links { gap: 1.2rem; } .nav-links a { font-size: 0.8rem; letter-spacing: 0.06em; } }
+  @media (max-width: 1200px) { .nav-links { display: none; } .nav-burger { display: flex; } }
+
+  /* ===== PAGE 404 ===== */
+  html { touch-action: manipulation; }
+  .e404 { position: relative; overflow: hidden; background: #0d0d0d; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 92px 2rem 48px; text-align: center; }
+  .pb-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #1a0008 0%, #0d0d0d 50%, #0a0014 100%); }
+  .pb-bg::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(200,16,46,0.06) 40px, rgba(200,16,46,0.06) 41px); }
+  .pb-bg::after { content: ''; position: absolute; right: -100px; top: 50%; transform: translateY(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(200,16,46,0.18) 0%, rgba(200,16,46,0.06) 50%, transparent 70%); }
+  .e404 > :not(.pb-bg) { position: relative; }
+  .e404 ::selection { background: var(--rouge); color: #fff; }
+  #zone-scene { width: min(100%, 720px, 74vh); margin-bottom: 1.6rem; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  #scene { display: block; width: 100%; height: auto; overflow: visible; }
+  .e404 h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: 0.02em; color: #fff; text-wrap: balance; margin-bottom: 0.8rem; }
+  #texte { color: #e6e1e2; font-size: 1.05rem; line-height: 1.55; max-width: 44ch; min-height: 3.1em; margin-bottom: 1.4rem; text-wrap: balance; }
+  #texte .tient { white-space: nowrap; }
+  #texte strong { color: #fff; }
+  #texte a { color: #fff; font-weight: 600; text-decoration-color: #ff6a80; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  #texte a:hover { color: #ff8a9b; }
+  .e404-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+  .e404-actions > * { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; text-align: center; min-width: 15rem; padding: 17px 28px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; }
+  #pousse { background: var(--rouge); color: #fff; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background 0.2s, transform 0.08s; }
+  #pousse[hidden] { display: none; }
+  #pousse:hover { background: #dc1a3a; }
+  #pousse:active { transform: scale(0.96); background: #a50d26; }
+  .e404-accueil { color: #fff; border-color: rgba(255,255,255,0.45) !important; transition: background 0.2s, color 0.2s; }
+  .e404-accueil:hover { background: #fff; color: #1a1a1a; }
+  .e404 a:focus-visible, .e404 button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  #texte a:focus-visible { outline-width: 2px; outline-offset: 3px; border-radius: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #pousse.attend { animation: appel 0.55s ease-in-out infinite alternate; }
+    #scene .sueur path { animation: goutte 0.7s ease-in infinite; }
+    #scene .sueur path:nth-child(2) { animation-delay: 0.22s; }
+    #scene .sueur path:nth-child(3) { animation-delay: 0.44s; }
+    #scene[data-etat="gagne"] .choc, #scene[data-etat="perdu"] .choc { display: inline; }
+    #scene .choc path { stroke-dasharray: 64; animation: choc 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    #scene[data-etat="gagne"] .plumes { display: inline; }
+    #scene .plumes path { transform-box: fill-box; transform-origin: center; animation: plume 2.6s cubic-bezier(0.3, 0.1, 0.4, 1) forwards; }
+    #scene .plumes path:nth-child(2) { --x: 70px; --r: 260deg; animation-duration: 3.1s; }
+    #scene .plumes path:nth-child(3) { --x: -50px; --r: -230deg; animation-duration: 2.8s; }
+    #scene[data-etat="gagne"], #scene[data-etat="perdu"] { animation: secousse 0.32s linear; }
+  }
+  @keyframes appel { to { background: #ef3350; transform: scale(1.05); } }
+  @keyframes goutte { from { transform: translateY(-4px); opacity: 1; } to { transform: translateY(20px); opacity: 0; } }
+  @keyframes choc { from { stroke-dashoffset: 64; opacity: 1; } 35% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: -64; opacity: 0; } }
+  @keyframes plume { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 25% { transform: translate(calc(var(--x, 34px) * 1.2), -46px) rotate(calc(var(--r, 180deg) * 0.3)); } 80% { opacity: 1; } 100% { transform: translate(var(--x, 34px), 250px) rotate(var(--r, 180deg)); opacity: 0; } }
+  @keyframes secousse { 20% { transform: translate(5px, 6px); } 45% { transform: translate(-4px, -3px); } 70% { transform: translate(2px, 2px); } }
+
+  @media (max-width: 600px) {
+    .e404 { padding: 84px 1.2rem 40px; }
+    #zone-scene { margin-bottom: 1.2rem; }
+    #texte { font-size: 1rem; min-height: 4.65em; }
+    .e404-actions { width: 100%; max-width: 22rem; flex-direction: column; }
+    .e404-actions > * { width: 100%; }
+  }
+  /* écrans peu hauts : le dessin rétrécit pour garder les boutons visibles */
+  @media (min-width: 601px) and (max-height: 680px) {
+    .e404 { padding: 80px 2rem 26px; }
+    #zone-scene { width: min(100%, 60vh); margin-bottom: 1rem; }
+    .e404 h1 { font-size: 2.6rem; margin-bottom: 0.5rem; }
+    #texte { margin-bottom: 1rem; }
+    .e404-actions > * { padding-block: 14px; }
+  }
+  @media (min-width: 601px) and (max-height: 430px) { #zone-scene { width: 44vh; margin-bottom: 0.7rem; } }
+
+  /* La scène */
+  #scene .corps { stroke-width: 9; stroke-linejoin: round; }
+  #scene .rouge { fill: #d8142f; stroke: #d8142f; }
+  #scene .blanc { fill: #fff; stroke: #fff; }
+  #scene .bleu { fill: #2450c8; stroke: #2450c8; }
+  #scene .bandeau, #scene .ruban path { fill: #2450c8; }
+  #scene .ruban path { stroke: #2450c8; stroke-width: 3; stroke-linejoin: round; }
+  #scene .visage { stroke-linecap: round; stroke-linejoin: round; }
+  #pupilles circle, #pupille-c circle:first-child, #scene .tour { fill: #14080a; }
+  #scene .sourcil { fill: none; stroke: #14080a; stroke-width: 7; }
+  #scene .ko, #scene .b-calme, #scene .b-perdu, #scene .fermes { fill: none; stroke: #14080a; stroke-width: 6; }
+  #scene .b-effort rect { fill: #fff; stroke: #14080a; stroke-width: 4; }
+  #scene .b-effort path { fill: none; stroke: #14080a; stroke-width: 2.6; stroke-linecap: butt; }
+  #scene .b-gagne .fond { fill: #14080a; }
+  #scene .b-gagne .langue { fill: #ff7d8d; }
+  #scene .iris { fill: #ef3b24; }
+  #scene .bec-haut { fill: #ef3b24; stroke: #ef3b24; stroke-width: 5; stroke-linejoin: round; }
+  #scene .bec-bas { fill: #a81420; stroke: #a81420; stroke-width: 5; stroke-linejoin: round; }
+  #scene .dessus { fill: #3f74f0; }
+  #scene .face { fill: #1c3fa6; }
+  #scene .haut { fill: none; stroke-width: 50; stroke-linecap: round; stroke-linejoin: round; }
+  #scene .haut-g { stroke: #8f0d22; }
+  #scene .haut-d { stroke: #c9ced8; stroke-linecap: butt; }
+  #scene .manche { fill: none; stroke: #1c3fa6; stroke-width: 58; stroke-linejoin: round; }
+  #scene .rond { stroke-linecap: round; }
+  #scene .lisere { fill: none; stroke-width: 58; }
+  #scene .bras { stroke: #12060a; stroke-width: 9; stroke-linejoin: round; paint-order: stroke; }
+  #scene .bras-g { fill: #d8142f; }
+  #scene .bras-d { fill: #fff; }
+  #scene .m-blanc { fill: #fff; stroke: #12060a; stroke-width: 5; }
+  #scene .m-rouge { fill: #e8293f; stroke: #12060a; stroke-width: 5; }
+  #scene .choc path { fill: none; stroke: #fff; stroke-width: 11; stroke-linecap: round; }
+  #scene .plumes path { fill: #fff; stroke: #12060a; stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
+  #scene .sueur path { fill: #8ec5ff; }
+
+  /* une seule expression à la fois */
+  #scene .ko, #scene .fermes, #scene .b-effort, #scene .b-gagne, #scene .b-perdu, #scene .choc, #scene .plumes, #scene .sueur { display: none; }
+  #scene.cligne .ouverts, #scene[data-etat="gagne"] #cigogne .ouverts, #scene[data-etat="perdu"] #toi .ouverts { display: none; }
+  #scene.cligne .fermes, #scene[data-etat="gagne"] #cigogne .ko, #scene[data-etat="perdu"] #toi .ko { display: inline; }
+  #scene[data-etat="jeu"] .b-calme, #scene[data-etat="gagne"] .b-calme, #scene[data-etat="perdu"] .b-calme { display: none; }
+  #scene[data-etat="jeu"] .b-effort, #scene[data-etat="gagne"] .b-gagne, #scene[data-etat="perdu"] .b-perdu { display: inline; }
+  #scene.sue-toi #toi .sueur, #scene.sue-cigogne #cigogne .sueur { display: inline; }
+</style>
+</head>
+<body>
+
+<nav role="navigation" aria-label="Navigation principale">
+  <a href="/index.html" class="nav-logo" aria-label="Bras de Fer Sportif Strasbourg — Accueil">
+    <span class="club-logo" role="img" aria-label="Logo Bras de Fer Sportif Strasbourg" style="display:block;width:48px;height:48px;background-size:contain;background-position:center;background-repeat:no-repeat;"></span>
+    <div class="nav-logo-text">
+      Bras de Fer Sportif
+      <span>Strasbourg</span>
+    </div>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="/index.html#sport">Le Sport</a></li>
+    <li><a href="/index.html#entrainements">Entraînements</a></li>
+    <li><a href="/index.html#tarifs">Tarifs</a></li>
+    <li><a href="/galerie.html">Galerie</a></li>
+    <li><a href="/palmares.html">Palmarès</a></li>
+    <li><a href="/boutique.html">Boutique</a></li>
+    <li><a href="/clubs.html">Clubs français</a></li>
+    <li><a href="/exercices.html">Exercices</a></li>
+    <li><a href="/rejoindre.html" class="nav-cta">Nous rejoindre</a></li>
+  </ul>
+  <button class="nav-burger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" id="burger-btn">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+  <a href="/index.html#sport" onclick="closeMobileMenu()">Le sport</a>
+  <a href="/index.html#entrainements" onclick="closeMobileMenu()">Entraînements</a>
+  <a href="/index.html#tarifs" onclick="closeMobileMenu()">Tarifs</a>
+  <a href="/galerie.html" onclick="closeMobileMenu()">Galerie</a>
+  <a href="/palmares.html" onclick="closeMobileMenu()">Palmarès</a>
+  <a href="/boutique.html" onclick="closeMobileMenu()">Boutique</a>
+  <a href="/clubs.html" onclick="closeMobileMenu()">Clubs français</a>
+  <a href="/exercices.html" onclick="closeMobileMenu()">Exercices</a>
+  <a href="/rejoindre.html" onclick="closeMobileMenu()" style="color:var(--rouge)">Nous rejoindre →</a>
+</div>
+
+<main class="e404">
+  <div class="pb-bg" aria-hidden="true"></div>
+  <div id="zone-scene">
+<svg id="scene" data-etat="pret" viewBox="34 58 832 542" role="img" aria-label="404 : un quatre rouge et un quatre déguisé en cigogne font un bras de fer. Leurs mains jointes forment le zéro.">
+  <defs>
+    <linearGradient id="g-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d0c21"/><stop offset="1" stop-color="#b30f2a"/></linearGradient>
+    <linearGradient id="g-pied" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d0612"/><stop offset="1" stop-color="#4d0612" stop-opacity="0"/></linearGradient>
+  </defs>
+
+  <!-- le 4 rouge : le visiteur -->
+  <g id="toi">
+    <g id="ruban" class="ruban"><path d="M150 134C128 128 112 142 88 134L84 150C108 158 126 146 148 150Z"/><path d="M150 140C134 150 122 168 100 172L104 188C132 184 146 164 158 152Z"/></g>
+    <path class="corps rouge" fill-rule="evenodd" d="M170 100H240V322H290V392H240V476H170V392H60V335ZM170 322V232L128 322Z"/>
+    <path class="bandeau" d="M150 128Q200 142 246 128V152Q200 166 139 152Z"/>
+    <g class="visage">
+      <g class="ouverts"><ellipse cx="190" cy="184" rx="12.5" ry="14" fill="#fff"/><ellipse cx="222" cy="184" rx="12.5" ry="14" fill="#fff"/><g id="pupilles"><circle cx="194" cy="185" r="6.2"/><circle cx="226" cy="185" r="6.2"/></g></g>
+      <path class="fermes" d="M179 186q11 7 22 0M211 186q11 7 22 0"/>
+      <path class="ko" d="M182 176l16 16m0-16l-16 16M214 176l16 16m0-16l-16 16"/>
+      <path class="sourcil" id="sourcil-toi" d="M175 163L202 172M238 163L213 172"/>
+      <path class="b-calme" d="M192 216Q208 222 226 213"/>
+      <g class="b-effort"><rect x="188" y="208" width="38" height="16" rx="6"/><path d="M197.5 209v14M207 209v14M216.5 209v14M189 216h36"/></g>
+      <g class="b-gagne"><path class="fond" d="M184 207Q208 212 230 205Q226 231 206 231Q188 230 184 207Z"/><path class="langue" d="M195 225Q206 216 219 224Q213 231 206 231Q199 231 195 225Z"/></g>
+      <path class="b-perdu" d="M188 222Q196 210 204 218T226 214"/>
+    </g>
+    <g class="sueur"><path d="M122 196q-9 14 0 18t9-7-9-11z"/><path d="M106 232q-7 11 0 14t7-5-7-9z"/><path d="M140 218q-6 10 0 13t6-5-6-8z"/></g>
+  </g>
+
+  <!-- le 4 cigogne -->
+  <g id="cigogne">
+    <path class="corps blanc" d="M742 104L752 74L764 98L782 78L786 106Z"/>
+    <path class="corps bleu" d="M790 316H840V392H790V476H720V392H610V335L620 314Z"/>
+    <path class="corps blanc" fill-rule="evenodd" d="M720 100H790V318L778 336L766 320L754 338L742 320L730 336L720 322V232L678 322L668 338L656 324L642 340L634 324L614 326Z"/>
+    <g id="bec"><path class="bec-bas" id="bec-bas" d="M704 186L606 226L700 204Z"/><path class="bec-haut" d="M708 152L596 224L704 190Z"/></g>
+    <g class="visage">
+      <g class="ouverts"><path class="tour" d="M702 168Q718 144 746 158Q740 184 718 184Q706 182 702 168Z"/><circle class="iris" cx="724" cy="167" r="9"/><g id="pupille-c"><circle cx="721" cy="168" r="4.2"/><circle cx="719" cy="165" r="1.8" fill="#fff"/></g></g>
+      <path class="fermes" d="M708 170q14 8 30 -2"/>
+      <path class="ko" d="M713 158l20 20m0-20l-20 20"/>
+      <path class="sourcil" id="sourcil-c" d="M700 158L748 142"/>
+    </g>
+    <g class="sueur"><path d="M812 176q-9 14 0 18t9-7-9-11z"/><path d="M830 214q-7 11 0 14t7-5-7-9z"/><path d="M806 236q-6 10 0 13t6-5-6-8z"/></g>
+  </g>
+
+  <!-- la table -->
+  <path fill="url(#g-pied)" d="M150 552h70v48h-70zM680 552h70v48h-70z"/>
+  <path fill="url(#g-table)" d="M92 466H808L868 532H32Z"/>
+  <path fill="#5e0817" d="M32 532H868V556H32Z"/>
+  <path class="dessus" d="M232 476H322L318 500H222ZM578 476H668L678 500H582ZM372 484H528L540 508H360Z"/>
+  <path class="face" d="M222 500H318V514H222ZM582 500H678V514H582ZM360 508H540V522H360Z"/>
+
+  <!-- les bras : tracés recalculés à chaque image -->
+  <path id="haut-g" class="haut haut-g" d="M286.0 357.0Q355.5 435.5 425.0 486.0"/>
+  <path id="haut-d" class="haut haut-d" d="M565.4 408.5L516.7 453.2L475.0 486.0"/>
+  <path id="rond" class="manche rond" d="M614.0 357.0h.1"/>
+  <path id="manche" class="manche" d="M614.0 357.0L576.5 397.3"/>
+  <path id="lisere-b" class="lisere" stroke="#fff" d="M577.9 395.9L568.1 405.8"/>
+  <path id="lisere-r" class="lisere" stroke="#d8142f" d="M568.1 405.8L558.4 415.3"/>
+  <path id="bras-d" class="bras bras-d" d="M489.8 509.4L509.4 496.8L527.3 482.2L543.3 465.9L557.4 448.0L569.5 428.7L579.5 408.3L587.4 387.1L593.2 365.3L596.8 343.3L598.3 321.2L597.8 299.4L595.2 278.2L590.7 257.7L584.4 238.2L576.3 219.9L566.6 203.1L555.3 187.9L542.6 174.6L528.4 163.3L513.1 154.0L496.2 147.3L477.9 144.1L474.1 191.9L482.6 193.6L490.4 196.9L497.6 202.3L503.7 210.0L508.9 219.6L513.2 230.7L516.7 243.1L519.2 256.7L520.9 271.1L521.9 286.3L522.0 302.1L521.3 318.1L519.8 334.4L517.6 350.7L514.5 366.8L510.4 382.7L505.3 398.1L499.2 413.0L491.7 427.0L482.8 440.1L472.4 452.1L460.2 462.6A29 29 0 0 0 489.8 509.4Z"/>
+  <path id="bras-g" class="bras bras-g" d="M439.8 462.6L427.6 452.1L417.2 440.1L408.3 427.0L400.8 413.0L394.7 398.1L389.6 382.7L385.5 366.8L382.4 350.7L380.2 334.4L378.7 318.1L378.0 302.1L378.1 286.3L379.1 271.1L380.8 256.7L383.3 243.1L386.8 230.7L391.1 219.6L396.3 210.0L402.4 202.3L409.6 196.9L417.4 193.6L425.9 191.9L422.1 144.1L403.8 147.3L386.9 154.0L371.6 163.3L357.4 174.6L344.7 187.9L333.4 203.1L323.7 219.9L315.6 238.2L309.3 257.7L304.8 278.2L302.2 299.4L301.7 321.2L303.2 343.3L306.8 365.3L312.6 387.1L320.5 408.3L330.5 428.7L342.6 448.0L356.7 465.9L372.7 482.2L390.6 496.8L410.2 509.4A29 29 0 0 0 439.8 462.6Z"/>
+  <g id="poing" transform="translate(450.0,156.0) rotate(0)">
+    <rect class="m-blanc" x="-2" y="-42" width="60" height="82" rx="22"/>
+    <rect class="m-rouge" x="-58" y="-42" width="60" height="82" rx="22"/>
+    <rect class="m-rouge" x="-14" y="-33" width="54" height="19" rx="9.5"/><rect class="m-rouge" x="-14" y="-15" width="58" height="19" rx="9.5"/><rect class="m-rouge" x="-14" y="3" width="56" height="19" rx="9.5"/><rect class="m-rouge" x="-14" y="21" width="48" height="18" rx="9"/>
+    <rect class="m-blanc" x="-44" y="-52" width="58" height="21" rx="10.5" transform="rotate(-10 -15 -42)"/>
+  </g>
+
+  <!-- effets de fin de match -->
+  <g id="choc" class="choc"><path d="M-88 -18L-142 -40"/><path d="M-62 -70L-98 -118"/><path d="M0 -92V-154"/><path d="M62 -70L98 -118"/><path d="M88 -18L142 -40"/></g>
+  <g class="plumes"><path d="M742 150q26 4 30 34q-26 -2 -30 -34z"/><path d="M786 190q22 10 18 38q-24 -10 -18 -38z"/><path d="M716 214q24 8 24 34q-24 -8 -24 -34z"/></g>
+</svg>
+  </div>
+  <h1>Cette page s'est fait coucher</h1>
+  <p id="texte" role="status">La page que tu cherches n'existe pas. Enfin, c'est ce que dit la cigogne. <span class="tient">Bats-la</span> au bras de fer si tu veux vérifier.</p>
+  <div class="e404-actions">
+    <button type="button" id="pousse" hidden>Défier la cigogne</button>
+    <a class="e404-accueil" href="/index.html">Retour à l'accueil</a>
+  </div>
+</main>
+
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/index.html" class="footer-logo" aria-label="Bras de Fer Sportif Strasbourg">
+          <span class="club-logo" role="img" aria-label="Logo Bras de Fer Sportif Strasbourg" style="display:block;width:44px;height:44px;background-size:contain;background-position:center;background-repeat:no-repeat;"></span>
+          <div class="footer-logo-name">
+            Bras de Fer Sportif
+            <span>Strasbourg · Alsace</span>
+          </div>
+        </a>
+        <p class="footer-tagline">Club affilié FFFORCE &amp; Office des Sports de Strasbourg. Sport de force, de technique et de convivialité.</p>
+        <div class="footer-social" aria-label="Réseaux sociaux">
+          <a href="https://www.instagram.com/brasdefersportifstrasbourg/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/p/Bras-de-Fer-Sportif-Strasbourg-61558979045536/" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@brasdeferstrasbourg" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 2c.3 2.1 1.6 3.8 3.7 4.2v3.2c-1.3.1-2.6-.3-3.7-1v6.8a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.5V2h3.1z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-nav">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/index.html#sport">Le sport</a></li>
+          <li><a href="/index.html#entrainements">Entraînements</a></li>
+          <li><a href="/index.html#tarifs">Tarifs</a></li>
+          <li><a href="/galerie.html">Galerie</a></li>
+          <li><a href="/palmares.html">Palmarès</a></li>
+          <li><a href="/boutique.html">Boutique</a></li>
+          <li><a href="/clubs.html">Clubs français</a></li>
+          <li><a href="/exercices.html">Exercices</a></li>
+          <li><a href="/rejoindre.html">Nous rejoindre</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Affiliations</h4>
+        <ul>
+          <li><a href="https://www.ffforce.fr" target="_blank" rel="noopener">FFFORCE</a></li>
+          <li><a href="https://ods67.com" target="_blank" rel="noopener">Office des Sports 67</a></li>
+          <li><a href="https://arkose.com/strasbourg-meinau" target="_blank" rel="noopener">Arkose Strasbourg Meinau</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-item">
+          <span><strong>Thomas Wendenbaum</strong><br><em>Président du club</em></span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:0689780792">06 89 78 07 92</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:brasdefersportifstrasbourg@gmail.com" class="contact-mail">brasdefersportifstrasbourg<br>@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>1A rue La Fayette<br>67100 Strasbourg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025–<span class="annee">2026</span> Bras de Fer Sportif Strasbourg. Tous droits réservés.</p>
+      <div class="footer-legal">
+        <a href="#" onclick="openModal('mentions'); return false;">Mentions légales</a>
+        <a href="#" onclick="openModal('confidentialite'); return false;">Politique de confidentialité</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL MENTIONS LÉGALES -->
+<div class="modal-overlay" id="modal-mentions" role="dialog" aria-modal="true" aria-labelledby="mentions-title">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('mentions')" aria-label="Fermer">✕</button>
+    <h2 id="mentions-title">Mentions Légales</h2>
+    <h3>Éditeur du site</h3>
+    <p>Bras de Fer Sportif Strasbourg<br>
+    Association loi 1901<br>
+    Siège social : 19 Rue des Couples, Office des Sports de Strasbourg, 67000 Strasbourg<br>
+    Email : brasdefersportifstrasbourg@gmail.com<br>
+    Téléphone : 06 89 78 07 92<br>
+    Responsable de la publication : Thomas Wendenbaum</p>
+    <h3>Hébergement</h3>
+    <p>Ce site est hébergé par GitHub, Inc. (service GitHub Pages)<br>
+    88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>
+    Site web : <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+    <h3>Propriété intellectuelle</h3>
+    <p>L'ensemble du contenu de ce site (textes, images, logos) est protégé par le droit d'auteur et appartient à Bras de Fer Sportif Strasbourg ou à ses auteurs respectifs. Toute reproduction est interdite sans autorisation préalable.</p>
+    <h3>Responsabilité</h3>
+    <p>L'association s'efforce de maintenir les informations de ce site à jour mais ne peut garantir leur exactitude permanente. L'association décline toute responsabilité pour les dommages résultant de l'utilisation du site.</p>
+  </div>
+</div>
+
+<!-- MODAL CONFIDENTIALITÉ -->
+<div class="modal-overlay" id="modal-confidentialite" role="dialog" aria-modal="true" aria-labelledby="confidentialite-title">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('confidentialite')" aria-label="Fermer">✕</button>
+    <h2 id="confidentialite-title">Politique de Confidentialité</h2>
+    <h3>Collecte des données</h3>
+    <p>Bras de Fer Sportif Strasbourg collecte uniquement les données personnelles que tu nous transmets volontairement via le formulaire de contact ou une commande à la boutique (nom, email, téléphone, message).</p>
+    <h3>Utilisation des données</h3>
+    <p>Les données collectées sont utilisées exclusivement pour répondre à tes demandes, préparer tes commandes et gérer les inscriptions au club. Elles ne sont jamais cédées à des tiers.</p>
+    <h3>Conservation des données</h3>
+    <p>Les données sont conservées le temps nécessaire au traitement de ta demande, puis supprimées. Les données des membres licenciés sont conservées selon les obligations légales en vigueur.</p>
+    <h3>Services extérieurs</h3>
+    <p>Certains éléments du site viennent d'autres services. Quand ils s'affichent, ton navigateur se connecte à eux et leur transmet ton adresse IP :</p>
+    <ul style="margin:0 0 0.8rem 1.2rem;">
+      <li>GitHub Pages, qui héberge le site et enregistre les adresses IP pour des raisons de sécurité.</li>
+      <li>Google Fonts, pour les polices de caractères de toutes les pages.</li>
+      <li>OpenStreetMap, pour le fond de carte de la page Clubs français.</li>
+      <li>YouTube, pour les vidéos de la page Exercices : l'image s'affiche avec la page, la vidéo se charge seulement si tu la lances.</li>
+      <li>jsDelivr, pour le bras en 3D de la page Exercices.</li>
+      <li>Instagram, pour la vidéo de la page Open 2026, seulement si tu la lances.</li>
+    </ul>
+    <h3>Tes droits (RGPD)</h3>
+    <p>Conformément au RGPD, tu disposes d'un droit d'accès, de rectification, de suppression et de portabilité de tes données. Pour exercer ces droits, contacte-nous à : brasdefersportifstrasbourg@gmail.com</p>
+    <h3>Cookies</h3>
+    <p>Ce site n'utilise pas de cookies de traçage ou publicitaires. Les seuls cookies éventuellement utilisés sont techniques et nécessaires au bon fonctionnement du site. Si tu lances une vidéo, YouTube ou Instagram peuvent déposer leurs propres cookies.</p>
+  </div>
+</div>
+
+<script>
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('burger-btn');
+    const isOpen = menu.classList.contains('open');
+    menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', !isOpen);
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('burger-btn').setAttribute('aria-expanded', false);
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
+
+  /* Mentions légales et confidentialité */
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => {
+    if (e.target === o) closeModal(o.id.slice(6));
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(o => closeModal(o.id.slice(6)));
+  });
+  document.querySelectorAll('.annee').forEach(el => el.textContent = new Date().getFullYear());
+
+  (() => {
+    /* Géométrie des bras : t va de -1 (la cigogne gagne) à 1 (tu gagnes), 0 = départ */
+    const AXE = [450, 486], GEO = {
+      g: { coude: [425, 486], c1: [302, 408], c2: [322, 176], main: [424, 168], epaule: [286, 357], pied: [175, 470] },
+      d: { coude: [475, 486], c1: [598, 408], c2: [578, 176], main: [476, 168], epaule: [614, 357], pied: [725, 470] }
+    };
+    const mix = (a, b, k) => a + (b - a) * k;
+    const tourne = ([x, y], [cx, cy], a) => {
+      const c = Math.cos(a), s = Math.sin(a), dx = x - cx, dy = y - cy;
+      return [cx + dx * c - dy * s, cy + dx * s + dy * c];
+    };
+    const pt = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    function calcul(t) {
+      const k = Math.min(1, Math.abs(t)), a = t * 1.34, court = mix(1, 0.565, Math.pow(k, 1.5));
+      const haut = 330 * court;
+      const poing = [AXE[0] + Math.sin(a) * haut, AXE[1] - Math.cos(a) * haut];
+      const bras = cote => {
+        const g = GEO[cote], sens = cote === 'g' ? 1 : -1;
+        const dessous = Math.max(0, -t * sens), dessus = Math.max(0, t * sens);
+        const large = dessous ? mix(1, 0.1, Math.pow(dessous, 0.8)) : mix(1, 0.62, dessus);
+        const place = (p, part) => {
+          const q = [AXE[0] + (p[0] - AXE[0]) * mix(1, large, part), AXE[1] + (p[1] - AXE[1]) * mix(1, court, part)];
+          return tourne(q, AXE, a * part);
+        };
+        const P = [g.coude, place(g.c1, 0.72), place(g.c2, 0.97), place(g.main, 1)];
+        const G = [], D = [], N = 22;
+        for (let i = 0; i <= N; i++) {
+          const u = i / N, v = 1 - u;
+          const b = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u];
+          const d = [3 * v * v, 6 * v * u, 3 * u * u];
+          const x = b[0] * P[0][0] + b[1] * P[1][0] + b[2] * P[2][0] + b[3] * P[3][0];
+          const y = b[0] * P[0][1] + b[1] * P[1][1] + b[2] * P[2][1] + b[3] * P[3][1];
+          const dx = d[0] * (P[1][0] - P[0][0]) + d[1] * (P[2][0] - P[1][0]) + d[2] * (P[3][0] - P[2][0]);
+          const dy = d[0] * (P[1][1] - P[0][1]) + d[1] * (P[2][1] - P[1][1]) + d[2] * (P[3][1] - P[2][1]);
+          const l = Math.hypot(dx, dy) || 1;
+          const w = 27 + 13 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.08 + 0.04)), 1.4) - 3 * u;
+          G.push([x - dy / l * w, y + dx / l * w]);
+          D.push([x + dy / l * w, y - dx / l * w]);
+        }
+        return 'M' + G.map(pt).join('L') + 'L' + D.reverse().map(pt).join('L') + 'A29 29 0 0 0 ' + pt(G[0]) + 'Z';
+      };
+      const penche = t * 3.2;
+      const haut2 = cote => {
+        const g = GEO[cote], e = tourne(g.epaule, g.pied, penche * Math.PI / 180), c = g.coude;
+        const m = [mix(e[0], c[0], 0.5), mix(e[1], c[1], 0.5) + 14];
+        const sur = u => [0, 1].map(i => (1 - u) * (1 - u) * e[i] + 2 * u * (1 - u) * m[i] + u * u * c[i]);
+        const bout = (u, w) => 'M' + pt(sur(u)) + 'L' + pt(sur(u + w));
+        return { d: 'M' + pt(e) + 'Q' + pt(m) + ' ' + pt(c), nu: 'M' + pt(sur(0.35)) + 'L' + pt(sur(0.7)) + 'L' + pt(c), rond: 'M' + pt(e) + 'h.1', manche: 'M' + pt(e) + 'L' + pt(sur(0.27)), blanc: bout(0.26, 0.07), rouge: bout(0.33, 0.07) };
+      };
+      return { g: bras('g'), d: bras('d'), hg: haut2('g'), hd: haut2('d'), poing, angle: t * 74, penche: penche.toFixed(2) };
+    }
+
+    /* Moteur du jeu : la cigogne tire en continu, chaque appui la repousse */
+    const COUP = 0.25, FREIN = 3;
+    function pas(e, dt) {            // e = { t, v, s, force } ; s = secondes de jeu
+      e.s += dt;
+      const elan = Math.min(1, 0.45 + e.s * 0.28);
+      const vague = 1 + 0.32 * Math.sin(2.1 * e.s) + 0.16 * Math.sin(5.3 * e.s + 1);
+      const usure = e.s > 7 ? (e.s - 7) * 0.05 * Math.sign(e.t || 1) : 0;   // personne ne tient des heures
+      const tire = 0.9 * e.force * elan * vague - usure;
+      e.v += (-tire + 0.35 * e.t - FREIN * e.v) * dt;
+      e.t = Math.max(-1, Math.min(1, e.t + e.v * dt));
+    }
+
+    /* Partie : prêt -> départ -> jeu -> fin (gagné ou perdu) -> retour */
+    const $ = id => document.getElementById(id);
+    const scene = $('scene'), bouton = $('pousse'), texte = $('texte'), zone = $('zone-scene');
+    const calme = matchMedia('(prefers-reduced-motion: reduce)');
+    const partie = { t: 0, v: 0, s: 0, force: 1 };
+    let etat = 'pret', depuis = 0, avant = 0, dernierCoup = 0, dernierSens = 0, victoires = 0, defaites = 0, retourDe = 0, visible = true, boucle = 0, parPointeur = false;
+
+    const LIBELLE = { pret: 'Défier la cigogne', depart: 'Pousse !', jeu: 'Pousse !' };
+    const GAGNE = [
+      'La page n\'existe toujours pas, mais toi, tu as du bras.',
+      'La cigogne dit qu\'elle avait mal au coude.',
+      'Là, il faut vraiment que tu viennes au club.'
+    ];
+    const PERDU = [
+      'Battre une cigogne, ça se travaille.',
+      'Elle commence à fatiguer, retente ta chance.',
+      'Elle a l\'aile toute molle, c\'est maintenant ou jamais.'
+    ];
+
+    function dire(fort, suite, lien, vers) {
+      texte.textContent = '';
+      const b = document.createElement('strong'); b.textContent = fort; texte.append(b);
+      if (suite) texte.append(' ' + suite);
+      if (lien) { const a = document.createElement('a'); a.href = vers; a.textContent = lien; texte.append(' ', a); }
+    }
+    function passe(e) {
+      etat = e; depuis = performance.now();
+      scene.dataset.etat = e === 'fin' ? (partie.t > 0 ? 'gagne' : 'perdu') : e === 'depart' || e === 'jeu' ? 'jeu' : 'pret';
+      bouton.textContent = e === 'fin' ? (partie.t > 0 ? 'Rejouer' : 'Revanche !') : LIBELLE[e];
+      bouton.classList.remove('attend');
+    }
+    function depart() {
+      retourDe = partie.t; dernierSens = 0;
+      passe('depart'); dire('Prêt...', 'Tape vite sur le bouton dès le « go ».');
+    }
+    function fin() {
+      const gagne = partie.t > 0;
+      passe('fin');
+      if (gagne) {
+        dire('Gagné !', GAGNE[Math.min(victoires++, 2)], 'Viens essayer en vrai', '/rejoindre.html');
+        partie.force = Math.min(1.6, partie.force * 1.12);
+      } else {
+        dire('Perdu !', PERDU[Math.min(defaites++, 2)], 'Va voir les exercices', '/exercices.html');
+        partie.force = Math.max(0.4, partie.force * 0.8);
+      }
+      $('choc').setAttribute('transform', 'translate(' + (gagne ? 625 : 275) + ',446)');
+    }
+    function pousse() {
+      const la = performance.now();
+      if (etat === 'pret') depart();
+      else if (etat === 'jeu') { partie.v += COUP; dernierCoup = la; bouton.classList.remove('attend'); }
+      else if (etat === 'fin' && la - depuis > 900) depart();
+      lance();
+    }
+
+    function dessine(t, la) {
+      const c = calcul(t), bouge = !calme.matches, jeu = etat === 'jeu';
+      const tremble = bouge && jeu ? Math.max(0, 1 - (la - dernierCoup) / 260) : 0;
+      const secoue = [Math.sin(la * 0.09) * 3 * tremble, Math.cos(la * 0.11) * 2.4 * tremble];
+      $('bras-g').setAttribute('d', c.g); $('bras-d').setAttribute('d', c.d);
+      $('haut-g').setAttribute('d', c.hg.d); $('haut-d').setAttribute('d', c.hd.nu);
+      $('rond').setAttribute('d', c.hd.rond); $('manche').setAttribute('d', c.hd.manche); $('lisere-b').setAttribute('d', c.hd.blanc); $('lisere-r').setAttribute('d', c.hd.rouge);
+      $('poing').setAttribute('transform', 'translate(' + (c.poing[0] + secoue[0]).toFixed(1) + ',' + (c.poing[1] + secoue[1]).toFixed(1) + ') rotate(' + c.angle.toFixed(1) + ')');
+      $('toi').setAttribute('transform', 'rotate(' + c.penche + ' 175 470)');
+      $('cigogne').setAttribute('transform', 'rotate(' + c.penche + ' 725 470)');
+      const vent = bouge ? Math.sin(la * 0.004) * 5 + Math.sin(la * 0.0097) * 2 + (jeu ? Math.sin(la * 0.02) * 4 : 0) : 0;
+      $('ruban').setAttribute('transform', 'rotate(' + vent.toFixed(1) + ' 150 142)');
+      $('pupilles').setAttribute('transform', 'translate(' + (t * 2 - 0.5).toFixed(1) + ',' + (Math.abs(t) * 4).toFixed(1) + ')');
+      $('pupille-c').setAttribute('transform', 'translate(' + (t * 2).toFixed(1) + ',' + (Math.abs(t) * 3).toFixed(1) + ')');
+      $('sourcil-toi').setAttribute('transform', 'translate(0,' + (t < 0 ? -t * -7 : jeu ? 1.5 * tremble : 0).toFixed(1) + ')');
+      $('sourcil-c').setAttribute('transform', 'rotate(' + (t > 0 ? t * 24 : 0).toFixed(1) + ' 724 150)');
+      /* la cigogne claque du bec quand elle gagne, elle le garde ouvert quand elle force */
+      const claque = etat === 'fin' && t < 0 ? (bouge && la - depuis < 1900 ? Math.abs(Math.sin((la - depuis) * 0.024)) * 15 : 8) : jeu ? 3 + Math.max(0, t) * 9 : 0;
+      $('bec-bas').setAttribute('transform', 'rotate(' + (-claque).toFixed(1) + ' 706 186)');
+      $('bec').setAttribute('transform', 'rotate(' + (t > 0 ? t * 9 : 0).toFixed(1) + ' 720 172)');
+      scene.classList.toggle('sue-toi', jeu && t < -0.35);
+      scene.classList.toggle('sue-cigogne', jeu && t > 0.35);
+      scene.classList.toggle('cligne', bouge && etat === 'pret' && la % 3700 < 140);
+    }
+
+    function image(la) {
+      boucle = 0;
+      const dt = Math.min(0.05, (la - avant) / 1000 || 0); avant = la;
+      let t = partie.t;
+      if (etat === 'depart') {
+        const u = Math.min(1, (la - depuis) / 420);
+        t = partie.t = calme.matches ? 0 : retourDe * Math.pow(1 - u, 3);
+        if (la - depuis > 1100) { partie.t = 0; partie.v = 0; partie.s = 0; dernierCoup = la; passe('jeu'); dire('Go !', 'Tape le plus vite possible.'); }
+      } else if (etat === 'jeu') {
+        for (let k = 0; k < 2; k++) pas(partie, dt / 2);
+        t = partie.t;
+        const sens = t > 0.45 ? 1 : t < -0.45 ? -1 : 0;
+        if (sens && sens !== dernierSens) { dernierSens = sens; sens > 0 ? dire('Tu la tiens !', 'Lâche rien.') : dire('Elle est forte !', 'Tape plus vite.'); }
+        if (Math.abs(t) >= 1) fin();
+        else bouton.classList.toggle('attend', la - dernierCoup > 900);
+      } else if (etat === 'pret' && !calme.matches) t = 0.022 * Math.sin(la * 0.0019) - 0.012 * Math.max(0, Math.sin(la * 0.0007));
+      else if (etat === 'fin' && !calme.matches) { const s = (la - depuis) / 1000; t = partie.t * (1 - 0.09 * Math.exp(-s * 7) * Math.abs(Math.sin(s * 16))); }
+      dessine(t, la);
+      if (!calme.matches || etat === 'depart' || etat === 'jeu') lance();
+    }
+    function lance() { if (!boucle && visible) boucle = requestAnimationFrame(image); }
+
+    bouton.hidden = false;
+    bouton.addEventListener('pointerdown', e => { if (e.button) return; parPointeur = true; pousse(); });
+    bouton.addEventListener('click', () => { if (!parPointeur) pousse(); parPointeur = false; });
+    bouton.addEventListener('pointercancel', () => { parPointeur = false; });
+    bouton.addEventListener('keydown', e => { if (e.repeat) e.preventDefault(); });
+    zone.addEventListener('pointerdown', e => { if (etat === 'jeu' && !e.button) pousse(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(l => { visible = l[0].isIntersecting; if (visible) { avant = performance.now(); lance(); } }).observe(scene);
+    lance();
+  })();
+</script>
+</body>
+</html>
