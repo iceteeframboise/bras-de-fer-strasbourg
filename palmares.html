@@ -3241,5 +3241,35 @@ background-position: center 55%;
 
   document.querySelectorAll('.annee').forEach(el => el.textContent = new Date().getFullYear());
 </script>
+<script>
+  /* Pour Galoue : cliquer sur la photo de Matthias, puis sur celle de Hugo, ouvre son pré fleuri, en musique */
+  (function () {
+    let matthias = false, musique = null, pre = null;
+    const preparer = () => { if (!musique) { musique = new Audio('mice-on-venus.mp3'); musique.loop = true; musique.preload = 'auto'; musique.volume = .75; } };
+    const ouvrir = () => {
+      preparer();
+      musique.play().catch(() => {});
+      document.querySelectorAll('.mt-video').forEach(v => v.pause());
+      const voile = document.createElement('div'), page = document.createElement('iframe'), defile = document.documentElement.style.overflow;
+      voile.style.cssText = 'position:fixed;inset:0;z-index:99999;background:linear-gradient(#8d7db2,#f0a58d 60%,#ffd79a);opacity:0;transition:opacity .9s';
+      page.title = 'Galoue'; page.src = 'galoue.html';
+      page.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 1.2s';
+      page.addEventListener('load', () => { setTimeout(() => { page.style.opacity = 1; page.focus(); }, 900); });
+      voile.appendChild(page); document.body.appendChild(voile); document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => requestAnimationFrame(() => { voile.style.opacity = 1; }));
+      history.pushState({ galoue: true }, '');
+      pre = () => { pre = null; musique.pause(); musique.removeAttribute('src'); musique = null; document.documentElement.style.overflow = defile; voile.style.opacity = 0; setTimeout(() => voile.remove(), 900); };
+    };
+    addEventListener('popstate', () => { if (pre) pre(); });
+    addEventListener('message', e => { if (e.data === 'galoue-retour' && pre) history.back(); });
+    document.addEventListener('click', e => {
+      const photo = e.target.closest('img.competitor-photo, img.coin-face');
+      if (!photo || pre) return;
+      if (photo.alt === 'Matthias Simonet') { matthias = true; preparer(); }
+      else if (matthias && photo.alt === 'Hugo Simonet') { matthias = false; ouvrir(); }
+      else matthias = false;
+    }, true);
+  })();
+</script>
 </body>
 </html>
